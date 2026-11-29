@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+.cache/
+test-results/
+playwright-report/
+review/
+*.tsbuildinfo
+.env*
+next-env.d.ts
