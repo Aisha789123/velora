@@ -1,0 +1,84 @@
+"use client";
+
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Component, useEffect } from "react";
+import type { ReactNode } from "react";
+import { PMREMGenerator } from "three";
+import type { Scene, Texture } from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { WatchModel } from "./WatchModel";
+import type { WatchView } from "./WatchStage";
+
+type SceneProps = WatchView & {
+  inView: boolean;
+  reducedMotion: boolean;
+  onAvailability: (available: boolean) => void;
+};
+
+class RendererBoundary extends Component<{ children: ReactNode; onAvailability: SceneProps["onAvailability"] }, { failed: boolean }> {
+  state = { failed: false };
+
+  static getDerivedStateFromError() { return { failed: true }; }
+  componentDidCatch() { this.props.onAvailability(false); }
+
+  render() { return this.state.failed ? null : this.props.children; }
+}
+
+function setStudioEnvironment(scene: Scene, texture: Texture | null) {
+  scene.environment = texture;
+  scene.environmentIntensity = .9;
+}
+
+function Studio({ onAvailability, inView, reducedMotion, anatomy }: Pick<SceneProps, "onAvailability" | "inView" | "reducedMotion" | "anatomy">) {
+  const { gl, scene, invalidate, size, camera } = useThree();
+
+  useEffect(() => {
+    if (anatomy) camera.position.setZ(size.width / size.height > 1.5 ? 6.9 : 8.2);
+    invalidate();
+  }, [anatomy, camera, invalidate, size]);
+
+  useEffect(() => {
+    const studio = new RoomEnvironment();
+    const generator = new PMREMGenerator(gl);
+    const reflections = generator.fromScene(studio, .055);
+    setStudioEnvironment(scene, reflections.texture);
+    studio.dispose();
+    generator.dispose();
+    const hideCanvas = () => onAvailability(false);
+    const showCanvas = () => { onAvailability(true); invalidate(); };
+    gl.domElement.addEventListener("webglcontextlost", hideCanvas);
+    gl.domElement.addEventListener("webglcontextrestored", showCanvas);
+    showCanvas();
+
+    return () => {
+      gl.domElement.removeEventListener("webglcontextlost", hideCanvas);
+      gl.domElement.removeEventListener("webglcontextrestored", showCanvas);
+      setStudioEnvironment(scene, null);
+      reflections.dispose();
+    };
+  }, [gl, scene, invalidate, onAvailability]);
+
+  useFrame(() => {
+    if (inView && !reducedMotion) invalidate();
+  });
+
+  return <>
+    <ambientLight intensity={.58} />
+    <directionalLight color="#fff4e5" intensity={2.85} position={[-3, 5, 6]} />
+    <directionalLight color="#dce4e2" intensity={1.35} position={[5, -1, 4]} />
+    <directionalLight color="#edc08a" intensity={2.1} position={[1, 3, -5]} />
+  </>;
+}
+
+export default function WatchScene(props: SceneProps) {
+  return (
+    <RendererBoundary onAvailability={props.onAvailability}>
+      <Canvas fallback={<span />} dpr={[1, 1.5]} frameloop="demand"
+        camera={{ position: [0, 0, 8.2], fov: props.anatomy ? 35 : 33 }}
+        gl={{ alpha: true, antialias: true }}>
+        <Studio {...props} />
+        <WatchModel {...props} />
+      </Canvas>
+    </RendererBoundary>
+  );
+}
