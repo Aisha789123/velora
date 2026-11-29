@@ -1,4 +1,4 @@
-﻿:root {
+:root {
   --ink: #101110;
   --ivory: #f1eee7;
   --bronze: #a58c68;
@@ -57,7 +57,8 @@ p { line-height: 1.65; }
 .intro-description p, .craft-copy > p:last-child, .specification-grid p:last-child { max-width: 29rem; }
 .text-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 750; text-decoration: underline; text-underline-offset: .35em; }
 .intro-description .text-link { margin-top: .7rem; }
-.intro-image { grid-column: 1 / -1; min-height: clamp(20rem,42vw,44rem); background: #1d1e18 url("../public/meridian.webp") 67% 52% / cover; }
+.intro-image { position: relative; grid-column: 1 / -1; min-height: clamp(20rem,42vw,44rem); background: #c7b69c; }
+.intro-image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 63% 52%; }
 .craft { display: grid; grid-template-columns: 1.25fr 1fr; min-height: 42rem; }
 .craft-image { position: relative; min-height: 25rem; background: #22221d; }
 .craft-image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -93,7 +94,7 @@ p { line-height: 1.65; }
   .hero-description { margin-block: 1rem 1.2rem; }
   .hero-foot { font-size: .65rem; }
   .intro-inner, .craft, .specification-grid { grid-template-columns: 1fr; }
-  .intro-image { background-position: 70% 50%; }
+  .intro-image img { object-position: 70% 50%; }
   .craft-image { min-height: 18rem; }
   .closing { min-height: 32rem; padding-block: 4rem; background-position: 65% 50%; }
 }
