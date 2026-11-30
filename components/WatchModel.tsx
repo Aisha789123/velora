@@ -105,7 +105,7 @@ function Gear({ radius, teeth, position, index, reducedMotion }: {
   </group>;
 }
 
-export function WatchModel({ configuration, separation = 0, anatomy = false, activePart = -1, angle = 0, chapterYaw, reducedMotion }: WatchView & { reducedMotion: boolean }) {
+export function WatchModel({ configuration, separation = 0, anatomy = false, activePart = -1, angle = 0, chapterYaw, rear = false, reducedMotion }: WatchView & { reducedMotion: boolean }) {
   const body = useRef<Group>(null);
   const sceneOffset = useRef<Group>(null);
   const minute = useRef<Group>(null);
@@ -162,7 +162,7 @@ export function WatchModel({ configuration, separation = 0, anatomy = false, act
             <mesh position-z={.146}><boxGeometry args={[.021, .135, .021]} /><meshStandardMaterial color={finish} metalness={.77} roughness={.36} /></mesh>
           </group>)}
         </group>
-        <StrapAssembly style={configuration.strap} color={strap} />
+        <StrapAssembly style={configuration.strap} color={strap} open={rear} />
         <mesh position-z={-.164} rotation-x={Math.PI / 2}>
           <latheGeometry args={[bezel, 96]} />
           <meshStandardMaterial color={finish} metalness={.85} roughness={.27} />
