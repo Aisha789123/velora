@@ -1,19 +1,19 @@
-# VELORA — Beyond Time
+# VELORA — The Art of Time
 
-VELORA is a fictional watch design and digital exhibition centered on the V01 Meridian. The opening sets the watch on a dark plinth. A single scrolling display moves through form, anatomy, movement and reassembly before handing control to the material studio.
+VELORA is a fictional watch design atelier. Its digital exhibition follows the Meridian V01 through time, light, mechanical structure and surface finish, then lets visitors specify their own version.
 
 ## Run locally
 
-Use Node.js 20.9 or later and npm. Development was verified with Node.js 24.
+Use Node.js 20.9 or later and npm. Development used Node.js 24.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open http://localhost:3000. The application runs entirely in the browser.
+Open http://localhost:3000.
 
-## Production and testing
+## Verification and production preview
 
 ```sh
 npm run lint
@@ -23,20 +23,21 @@ npm test
 npm run preview
 ```
 
-The preview serves the static export at http://127.0.0.1:3000. Set `PORT` to use another port if a development server is already running. Deploy the contents of `out/` to a static host. To build for a subpath, set `VELORA_BASE_PATH` before building and use the same value for the preview. The project has no public deployment workflow.
+The production preview serves the static export at http://127.0.0.1:3000/. Set `PORT` if that port is in use. The contents of `out/` can be served by a static host. Set `VELORA_BASE_PATH` before building and previewing if the site is served under a subpath.
 
-Playwright starts a second static preview. On Windows it uses the installed Chrome when present. Otherwise, run `npx playwright install chromium`. Set `PLAYWRIGHT_CHROME` to point to a different executable. Captures are written to the ignored `review/` directory.
+Playwright starts an independent local server. It uses the installed Windows Chrome when available. Elsewhere, run `npx playwright install chromium` or set `PLAYWRIGHT_CHROME`. Captures go to the ignored `review/` directory.
 
 ## Rendering and interaction
 
-- **Next.js, React and TypeScript** prerender the static application. The gallery rail uses fragment links and preserves native scroll behavior.
-- **Three.js and React Three Fiber** render the watch in a single persistent exhibition stage. Scroll position controls the lens, yaw and staggered separation of the assembly. A local macro study blends over the rear view during the movement chapter.
-- **The shared geometric model** uses curved lugs and strap, grooved crown, layered surfaces, pointed indices, a visible rotor, bridges and jewel settings. Locally constructed softboxes provide its reflections. The three-piece bracelet uses instanced geometry.
-- **The studio** supports three case finishes, three dials and three straps. Visitors can rotate or inspect the watch and switch between the dial and caseback. Configuration persists locally and can be shared using a link. The URL takes precedence over saved state.
-- **Reduced motion and fallback** retain the chapter links and part selection. The SVG illustration supports configuration changes and approximates rotation when WebGL 2 is unavailable. The photographic studies interpret the same design at a level of surface detail beyond the live model.
+- Next.js, React and TypeScript prerender the exhibition. Images and typefaces are local assets.
+- The Time Studio uses a native 24-hour slider with four named presets. Local time comes from the browser clock. One reading drives the digital time, the hand angles, the interpolated key light position and color, the reflection level, the floor and the contact shadow.
+- Three.js and React Three Fiber render the watch. The Time Studio renders on input or clock updates. WebGL scenes mount as they enter the viewport and release their context when they leave.
+- The mechanical exhibit uses native scroll position and provides explicit controls for each layer. A separate photographic study shows the engraved dial. Reduced motion retains the controls and uses direct transitions.
+- The material atelier supports 27 combinations with front and caseback inspection, zoom, reset, persistence and share links. Selected materials stay synchronized in the SVG fallback.
+- On devices without WebGL 2, an SVG illustration uses the same clock calculations, configuration and part selection. The fallback uses the changing backdrop and contact shadow, while the live model receives directional and reflected light.
 
-The animated movement is a visual design study. It does not simulate a mechanically validated calibre. All dimensions and specifications are fictional design targets. See [ASSETS.md](ASSETS.md) for imagery and font sources.
+The movement geometry is an interpretive design study, and the local photographic studies show finer surface detail than the real-time model. All specifications are fictional design targets. [Asset sources and licenses](ASSETS.md)
 
 ## Recording
 
-At 1920 × 1080, hold on the plinth, then enter Form. Scroll steadily into Anatomy, select the calibre, resume the sequence, and pass through the movement macro into Reassembly. Open the studio, choose graphite or bronze, change the strap, then use Inspect and Show caseback. End on the illuminated side profile.
+Use a 1920 × 1080 viewport. Pause on the opening and enter the Time Studio. Select First Light, drag through noon into Golden Hour, then choose After Hours. Continue through the mechanical exhibit, pause on the dial poster, select materials and show the caseback. End on the closing clock.

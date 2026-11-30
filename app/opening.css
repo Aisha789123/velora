@@ -18,6 +18,10 @@
 .opening-entry { display: inline-flex; min-height: 44px; align-items: center; border-bottom: 1px solid #692d35; color: #692d35; font-weight: 800; font-size: .91rem; padding: 0 .15rem; }
 .opening-entry:hover { color: #1e1618; }
 .opening-register { position: absolute; right: 1.5rem; bottom: 1.4rem; color: #fff; font: .7rem monospace; mix-blend-mode: difference; }
+@media (min-width: 681px) and (max-width: 940px) {
+  .opening-image img { object-position: 49% 50%; }
+  .opening-index > span:last-child { background: #f0eee7; padding: .12rem .35rem; }
+}
 @media (max-width: 680px) {
   .gallery-opening { padding-inline: .75rem; }
   .gallery-opening .site-header { margin-inline: .5rem; min-height: 3.8rem; }

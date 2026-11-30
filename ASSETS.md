@@ -1,18 +1,23 @@
 # Asset sources
 
-- **public/presence.webp** is the original exhibition opening study. It depicts the Meridian standing on a dark circular plinth.
+- **public/time-made-tangible.webp** depicts the Meridian on ivory paper in directional sunlight.
+- **public/between-seconds.webp** is the forest dial macro for the surface study.
 - **public/after-hours.webp** is the original closing study. It shows the Meridian from the crown side at a low angle.
 - **public/movement.webp** is the original caseback macro retained from the preceding release. It is a concept interpretation of the movement.
 
-The three studies were made for VELORA with OpenAI's built-in image generation. The softbox panels, textures, model geometry, SVG fallback, favicon and interface graphics are local project assets. No third-party watch photography or 3D assets are used.
+The four studies were made for VELORA with OpenAI's built-in image generation. The softbox panels, textures, model geometry, SVG fallback, favicon and interface graphics are local project assets. No third-party watch photography or 3D assets are used.
 
 Bodoni Moda Variable and Manrope Variable are bundled with Fontsource. Both use the SIL Open Font License 1.1. License text is included in `public/licenses/`. [Bodoni Moda](https://github.com/google/fonts/blob/main/ofl/bodonimoda/OFL.txt) · [Manrope](https://github.com/google/fonts/blob/main/ofl/manrope/OFL.txt)
 
 ## Image prompts
 
-**Presence**
+**Time, made tangible**
 
-> Landscape 16:9 luxury industrial design museum campaign photograph, an original VELORA V01 Meridian single wristwatch centered exactly at x=52%, y=51%, entirely visible with wide empty charcoal space left and right, refined slim compact silver titanium round case with curved integrated chamfered sculpted lugs, fluted crown at 3, dark forest green concentric grooved dial, applied pointed baton indices, faceted hands at 10:08, tiny gold seconds hand, black ribbed rubber curving into a continuous wrist loop visible behind case. Angle upright frontal three quarter, slight lean clockwise. A large matte deep charcoal architectural circular platform under the centered watch, warm off-white thin grazing light from upper left, shadowy cinematic black studio. A strong large softbox white reflection on silver chamfer, realistic black rubber depth, film grain very subtle. The watch overall occupies 50 percent image height and 31 percent width with nothing else overlapping, room above and around to place website text. No graphic design and no text except tiny VELORA on dial. Premium photoreal product design exhibition, graphite warm black and silver.
+> Wide museum editorial campaign photograph 16:9 of VELORA Meridian V01, exactly one watch, brushed silver circular bezel with tapered faceted lugs, dark forest olive concentric grooved dial, pointed steel baton indices, angular steel hands, fine bronze seconds hand, tiny VELORA dial mark, black curved ribbed rubber strap. Object placed between center and 70% horizontal at x=61%, facing camera at a slight diagonal, its top and bottom entirely visible, occupies approximately 82 percent of frame height. Pale neutral ivory architectural paper cyclorama, real very long crisp oblique shadow cast to lower right by single sun from upper left, corner-to-corner paper backdrop, left 36 percent mostly clear for separate typography. Sophisticated Swiss industrial design journal art direction, cool neutral titanium, exceptionally crisp tactile photorealism. No blocks, no scenery, no words outside dial, no watermark.
+
+**Between seconds**
+
+> Landscape 4:3 extreme luxury industrial macro photographic study of VELORA Meridian V01 wristwatch. Camera so close entire left and lower frame is filled by dark deep forest green finely etched concentric dial grooves and elegant sharp brushed silver indices running along the right edge, partial faceted silver minute hand crosses diagonally, subtle silver bezel arc along right edge. Hard grazing raking late-afternoon sunlight from upper right reveals fine titanium brushing and warm gold specks on olive dial. Museum design publication tactile closeup, original watch design, no text or lettering, no people no props. Framing abstract almost a landscape of metal, premium realism.
 
 **After hours**
 

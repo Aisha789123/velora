@@ -1,19 +1,19 @@
 # Development progress
 
-VELORA 2.0 continues from the original release at `8340dca` in the same private repository.
+The Art of Time continues from the second release at `2205717` in the original private repository.
 
-- Checked the existing checkout and dependencies. Reviewed the Cartier and TAG Heuer studio case studies. The Watch by 60fps returned its loading view through the web reader. [Immersive Garden](https://immersive-g.com/projects/cartier-watches-and-wonders-24/) · [Bonhomme](https://bonhommeparis.com/en/projects/th-carrera-60)
-- Prototyped the new opening in the browser. Revised the portrait crop after the 390 × 844 capture clipped the crown.
-- Reconstructed the model's straps, lugs, bezel, dial markers, movement bridges and reflections. Retained its configuration data and local-time hands.
-- Connected Form, Anatomy, Movement and Reassembly in one native-scroll track. Rebuilt the material studio, specification register and closing shot.
-- Replaced individual bracelet draw calls with two instanced groups. Opened the clasp for rear inspection so the band leaves the calibre in view.
+- Prototyped an ivory and oxblood opening and tested noon and midnight in Chrome before completing the exhibition. Opened up the title spacing and revised the time study heading after inspecting the captures.
+- Added shared time calculations, local time and four interpolated daylight studies. Verified that the light change appears on the model as well as the surrounding stage.
+- Reframed the exploded assembly on paper. Developed an oxblood dial poster and material atelier, then returned to the opening's time register over the dark closing composition.
+- Moved the Anatomy title above the bezel after reviewing the enlarged assembly. Limited idle scene rendering and deferred WebGL mounting until the canvas enters the viewport.
+- Reviewed the available studio case studies. The Watch by 60fps served a loading screen in the web reader. [Immersive Garden](https://immersive-g.com/projects/cartier-watches-and-wonders-24/) · [Bonhomme](https://bonhommeparis.com/en/projects/th-carrera-60)
 
-## Release checks
+## Release verification
 
-- Dependency inventory, static production build, ESLint and TypeScript verification completed.
-- Playwright passed three checks covering desktop WebGL, mobile reduced motion with WebGL disabled, and fit at all eight requested viewport sizes. The width check runs once and includes a live 360-pixel studio render.
-- Inspected 15 browser captures of the opening, scroll chapters, studio, caseback, specifications, ending and mobile states. Prototype and release captures remain under the ignored `review/` directory.
-- The production preview returned HTTP 200 at http://127.0.0.1:3000/.
-- Three cold, unthrottled Chrome runs over loopback recorded LCPs of 2.96 s, 1.41 s and 1.55 s. Median transfer was 574 KiB, with an 816 KiB outlier. The preceding release reported 1.84 s median LCP and 594 KiB transfer.
+- Static production build, TypeScript and ESLint passed.
+- Five Playwright checks passed across the final run and the targeted viewport rerun. They covered desktop WebGL, a touch-enabled reduced-motion fallback, four light states, watch-hand positions, local time, reversible anatomy, configuration persistence and sharing, and all eight viewport sizes. The viewport check intentionally runs once.
+- Reviewed captures of the opening, all four lighting studies, mechanical assembly, dial poster, caseback, atelier, specifications and closing. Checked portrait framing and component legibility separately. Captures remain under the ignored `review/` directory.
+- Port 3000 returned the final production exhibition with HTTP 200.
+- Three unthrottled loopback runs in fresh Chrome contexts at 1440 × 900 produced a 0.43 s median LCP and transferred 604 KiB over 14 requests. The three LCP values were 1.33 s, 0.43 s and 0.35 s.
 
-The interactive calibre is a visual design study. The browser checks used Chrome with software WebGL. Physical GPU performance and Safari remain unverified.
+Chrome used software WebGL and mobile emulation. Safari and physical-device GPU performance remain unverified. The live model is an interpretive rendering, and the original photographs retain finer surface detail.
