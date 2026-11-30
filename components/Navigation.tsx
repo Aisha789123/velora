@@ -23,7 +23,7 @@ export function Navigation() {
           }
         }}>
         {links.map(([href, label]) => <a key={href} href={href} onClick={() => setIsOpen(false)}>{label}</a>)}
-        <a className="nav-configure" href="#configure" onClick={() => setIsOpen(false)}>Studio</a>
+        <a className="nav-configure" href="#configure" onClick={() => setIsOpen(false)}>Atelier</a>
       </nav>
     </header>
   );

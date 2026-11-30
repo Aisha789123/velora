@@ -120,9 +120,9 @@ export function WatchModel({ configuration, separation = 0, anatomy = false, act
 
   useFrame(({ pointer }, delta) => {
     if (!body.current || !sceneOffset.current) return;
-    const ease = (current: number, target: number) => reducedMotion ? target : MathUtils.damp(current, target, 7, delta);
-    body.current.rotation.x = ease(body.current.rotation.x, (anatomy ? .15 + separation * .13 : .13) + (reducedMotion ? 0 : pointer.y * .08));
-    body.current.rotation.y = ease(body.current.rotation.y, anatomy ? (chapterYaw ?? -.32 - separation * .77) : -.29 + angle + (reducedMotion ? 0 : pointer.x * .16));
+    const ease = (current: number, target: number) => reducedMotion || clockMinutes !== undefined ? target : MathUtils.damp(current, target, 7, delta);
+    body.current.rotation.x = ease(body.current.rotation.x, (anatomy ? .15 + separation * .13 : .13) + (reducedMotion || clockMinutes !== undefined ? 0 : pointer.y * .08));
+    body.current.rotation.y = ease(body.current.rotation.y, anatomy ? (chapterYaw ?? -.32 - separation * .77) : -.29 + angle + (reducedMotion || clockMinutes !== undefined ? 0 : pointer.x * .16));
     body.current.rotation.z = ease(body.current.rotation.z, anatomy ? -.22 + separation * .06 : -.19);
     sceneOffset.current.position.x = ease(sceneOffset.current.position.x, separation * .17);
     const [hourRotation, minuteRotation, secondRotation] = handAngles(clockMinutes ?? (reducedMotion ? 608 : localMinutes()));

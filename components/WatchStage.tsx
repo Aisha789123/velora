@@ -45,7 +45,7 @@ export function WatchStage(props: WatchView) {
     const observer = new IntersectionObserver(([entry]) => {
       setInView(entry.isIntersecting && supportsWebGL());
       if (!entry.isIntersecting) setShowCanvas(false);
-    }, { rootMargin: "160px" });
+    });
     observer.observe(stage.current);
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     function updatePreference() { setReducedMotion(preference.matches); }

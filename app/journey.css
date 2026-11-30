@@ -20,14 +20,15 @@
 .chapter-copy { position: absolute; left: var(--gutter); bottom: clamp(2.2rem, 7vh, 5rem); width: min(28rem,36%); }
 .technical-label { font-size: .7rem; color: var(--signal); text-transform: uppercase; letter-spacing: .18em; font-weight: 800; margin-bottom: .55rem; }
 .chapter-copy h2 { font-family: var(--sans); font-size: clamp(3rem,7vw,8rem); font-weight: 510; line-height: .92; letter-spacing: -.085em; margin-bottom: .9rem; }
-.journey[data-chapter="anatomy"] .chapter-copy h2 { font-size: clamp(3rem, 5.7vw, 6.8rem); }
+.journey[data-chapter="anatomy"] .chapter-copy h2 { font-size: clamp(3rem, 5.3vw, 6.5rem); }
+@media (min-width: 850px) { .journey[data-chapter="anatomy"] .chapter-copy { top: clamp(5.25rem,10vh,7.5rem); bottom: auto; } }
 .chapter-copy > p:last-of-type { color: inherit; font-size: .99rem; max-width: 29ch; }
 .outline-action { display: inline-flex; min-height: 44px; align-items: center; border-bottom: 1px solid var(--signal); margin-top: .45rem; color: inherit; font-size: .85rem; }
 .component-catalog { position: absolute; right: var(--gutter); bottom: clamp(2.2rem, 7vh, 5rem); width: clamp(10rem, 18vw, 16rem); }
-.component-catalog button { display: flex; align-items: center; gap: .68rem; min-height: 44px; width: 100%; color: inherit; background: #eeebe1d9; border: 0; border-top: 1px solid #27251e45; text-align: left; padding: .45rem .65rem; font-size: .88rem; }
+.component-catalog button { display: flex; align-items: center; gap: .68rem; min-height: 44px; width: 100%; color: inherit; background: #eeebe1f2; border: 0; border-top: 1px solid #27251e45; text-align: left; padding: .45rem .65rem; font-size: .88rem; }
 .component-catalog button[aria-pressed=true] { position: relative; color: #692d35; border-color: var(--signal); }
 @media(min-width: 950px) { .component-catalog button[aria-pressed=true]::before { content: ""; position: absolute; top: -1px; right: 100%; width: min(9vw, 9rem); border-top: 1px solid var(--signal); } }
-.component-catalog p { font-size: .82rem; color: #2d2a24; background: #eeebe1d9; min-height: 2.8rem; padding: .52rem .65rem; }
+.component-catalog p { font-size: .82rem; color: #2d2a24; background: #eeebe1f2; min-height: 2.8rem; padding: .52rem .65rem; }
 .journey-progress { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 1.35rem; height: 1px; background: #27251e45; }
 .journey-progress i { display: block; background: var(--signal); height: 2px; transform-origin: left center; }
 @media(max-width: 680px) {

@@ -79,7 +79,7 @@ export function ProductJourney() {
         <nav className="chapter-rail" aria-label="Exhibition chapters">
           {chapters.map((item,index) => <a key={item.anchor} href={"#" + item.anchor} aria-current={index === activeIndex ? "step" : undefined}
             onClick={() => setSelectedPart(null)}><span>{String(index + 1).padStart(2,"0")}</span>{item.title}</a>)}
-          <a href="#craftsmanship"><span>04</span>Surfaces</a>
+          <a href="#craftsmanship"><span>05</span>Surfaces</a>
         </nav>
         <div className="chapter-copy">
           <p className="technical-label">03 / {chapter.subtitle}</p>

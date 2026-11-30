@@ -19,7 +19,7 @@
 .time-shadow { position: absolute; width: 52%; height: 10%; left: 26%; bottom: 11%; background: #120f0b; opacity: var(--shadow-opacity); filter: blur(16px); border-radius: 50%; transform: translateX(calc(var(--light-x) * -4%)) skewX(calc(var(--light-x) * -8deg)); }
 .time-readout { align-self: center; justify-self: end; z-index: 1; text-align: right; }
 .time-readout span { text-transform: uppercase; font-weight: 780; letter-spacing: .14em; font-size: .8rem; }
-.time-readout output { display: block; font: 560 clamp(2.7rem,6.1vw,7.7rem)/.95 var(--sans); font-variant-numeric: tabular-nums; letter-spacing: -.10em; padding-right: .08em; white-space: nowrap; margin-top: .4rem; }
+.time-readout output { display: block; font: 560 clamp(2.7rem,6.1vw,7.7rem)/.95 var(--sans); font-variant-numeric: tabular-nums; letter-spacing: -.075em; padding-right: .08em; white-space: nowrap; margin-top: .4rem; }
 .time-console { grid-column: 1/-1; position: relative; border-top: 1px solid color-mix(in srgb,currentColor 48%, transparent); display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 1rem; row-gap: .35rem; padding-top: .9rem; }
 .time-console > label { font-weight: 800; text-transform: uppercase; letter-spacing: .1em; font-size: .72rem; }
 .time-console input { grid-column: 1/-1; grid-row: 2; width: 100%; margin: 0; height: 44px; appearance: none; background: transparent; cursor: ew-resize; color: inherit; }

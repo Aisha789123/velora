@@ -33,7 +33,7 @@ function setReflectionStrength(scene: Scene, intensity: number) {
   scene.environmentIntensity = intensity;
 }
 
-function Studio({ onAvailability, inView, reducedMotion, anatomy, zoom = 1, daylight }: Pick<SceneProps, "onAvailability" | "inView" | "reducedMotion" | "anatomy" | "zoom" | "daylight">) {
+function Studio({ onAvailability, inView, reducedMotion, anatomy, zoom = 1, daylight, clockMinutes }: Pick<SceneProps, "onAvailability" | "inView" | "reducedMotion" | "anatomy" | "zoom" | "daylight" | "clockMinutes">) {
   const { gl, scene, invalidate, size, camera } = useThree();
 
   useEffect(() => {
@@ -69,7 +69,7 @@ function Studio({ onAvailability, inView, reducedMotion, anatomy, zoom = 1, dayl
   }, [daylight, scene, invalidate]);
 
   useFrame(() => {
-    if (inView && !reducedMotion) invalidate();
+    if (inView && !reducedMotion && clockMinutes === undefined) invalidate();
   });
 
   return <>

@@ -12,14 +12,14 @@
 .craft-poster figcaption p:first-child { color: #ebc7b8; }
 .craft-poster figcaption p:last-child { max-width: 29ch; line-height: 1.55; }
 .closing-copy { position: relative; min-height: clamp(24rem,48vw,46rem); display: flex; flex-direction: column; align-items: flex-start; }
-.closing-copy h2 { max-width: 12ch; font-size: clamp(4rem,9vw,10rem); }
+.closing-copy h2 { max-width: 13ch; letter-spacing: -.054em; word-spacing: .05em; font-size: clamp(4rem,9vw,10rem); }
 .closing-live { margin-top: auto; padding: .9rem 0 0; width: 100%; display: flex; justify-content: space-between; gap: 1rem; align-items: end; border-top: 1px solid #f0eee777; }
 .closing-live span { text-transform: uppercase; font-size: .8rem; letter-spacing: .1em; }
 .closing-live time { font: 650 clamp(1.7rem,4vw,4rem)/1 var(--sans); font-variant-numeric: tabular-nums; letter-spacing: -.055em; }
 @media (max-width: 720px) {
   .craft-poster { grid-template-columns: 1fr; min-height: 30rem; }
   .craft-detail { inset: 0 0 7rem 13%; }
-  .craft-poster h2 { font-size: clamp(4.4rem,14vw,8rem); align-self: end; margin-block: 0 1rem; }
+  .craft-poster h2 { font-size: clamp(3.45rem,13vw,7rem); align-self: end; margin-block: 0 1rem; }
   .craft-poster h2 em { padding-left: .15em; }
   .craft-poster figcaption { padding-top: 1.4rem; }
   .closing-copy { min-height: 26rem; }
