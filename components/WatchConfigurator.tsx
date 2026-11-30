@@ -11,6 +11,7 @@ const storageKey = "velora-meridian";
 export function WatchConfigurator() {
   const [configuration, setConfiguration] = useState<Configuration>(defaultConfiguration);
   const [rotation, setRotation] = useState(0);
+  const [inspection, setInspection] = useState(false);
   const rear = Math.cos(rotation) < 0;
   const [shareLink, setShareLink] = useState("");
   const [status, setStatus] = useState("");
@@ -56,18 +57,21 @@ export function WatchConfigurator() {
     <section className="configurator" id="configure" aria-labelledby="configure-title">
       <div className="shell config-grid">
         <div className="config-copy">
-          <p className="eyebrow"><span /> V01 design studio</p>
-          <h2 id="configure-title">Make it <em>yours.</em></h2>
+          <p className="technical-label">06 / Individuality</p>
+          <h2 id="configure-title">The Meridian Studio</h2>
         </div>
         <figure className="config-visual" data-finish={configuration.finish} data-dial={configuration.dial} data-strap={configuration.strap}>
-          <WatchStage configuration={configuration} rear={rear} angle={rotation} />
+          <div className="studio-stage-label"><span>V01 / MERIDIAN</span><span>{rear ? "CASEBACK / CLASP OPEN" : "DIAL"}</span></div>
+          <WatchStage configuration={configuration} rear={rear} angle={rotation} zoom={inspection ? 1.48 : 1} />
           <figcaption>
-            <button type="button" onClick={() => setRotation(rotation - Math.PI / 6)} aria-label="Rotate watch left">−</button>
+            <button type="button" onClick={() => setRotation(rotation - Math.PI / 6)} aria-label="Rotate watch left">Rotate left</button>
             <button type="button" onClick={() => setRotation(Math.round(rotation / Math.PI) * Math.PI + Math.PI)}>{rear ? "Show dial" : "Show caseback"}</button>
-            <button type="button" onClick={() => setRotation(rotation + Math.PI / 6)} aria-label="Rotate watch right">+</button>
+            <button type="button" onClick={() => setRotation(rotation + Math.PI / 6)} aria-label="Rotate watch right">Rotate right</button>
+            <button type="button" aria-pressed={inspection} onClick={() => setInspection(!inspection)}>Inspect</button>
           </figcaption>
         </figure>
         <div className="config-panel">
+          <h3>Material selection</h3>
           {optionGroups.map((group) => (
             <fieldset key={group}>
               <legend>{optionLabels[group]}</legend>
@@ -77,7 +81,7 @@ export function WatchConfigurator() {
                     <input type="radio" name={group} value={option.id} checked={configuration[group] === option.id}
                       onChange={() => applyConfiguration({ ...configuration, [group]: option.id })} />
                     <span className="swatch-color" style={{ background: option.color }} />
-                    {option.label}
+                    <span className="swatch-name">{option.label}</span>
                   </label>
                 ))}
               </div>
@@ -89,6 +93,7 @@ export function WatchConfigurator() {
             <button className="quiet-button" type="button" onClick={() => {
               applyConfiguration(defaultConfiguration);
               setRotation(0);
+              setInspection(false);
             }}>Reset</button>
           </div>
           {shareLink && <input className="share-field" aria-label="Configuration link" readOnly value={shareLink} onFocus={(event) => event.currentTarget.select()} />}

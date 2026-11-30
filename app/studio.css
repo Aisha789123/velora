@@ -1,0 +1,33 @@
+.configurator { padding: clamp(4.3rem,8vw,8rem) 0; background: #d9d8d0; color: #171913; --signal: #a22b19; }
+.config-grid { display: grid; grid-template-columns: minmax(0,1.65fr) minmax(18rem,1fr); align-items: stretch; gap: 1px; }
+.config-copy { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(9rem, .45fr) 1fr; align-items: baseline; gap: 1.5rem; border-top: 1px solid #34352b55; padding: 1rem 0 2.2rem; }
+.config-copy h2 { font-family: var(--sans); font-weight: 520; font-size: clamp(2.65rem,6vw,7rem); letter-spacing: -.082em; line-height: .9; }
+.config-visual { background: radial-gradient(ellipse at 51% 43%,#8d8f81,#57594e 64%,#42443b); position: relative; display: grid; align-items: end; min-height: 39rem; overflow: clip; color: #f3f1e7; }
+.config-visual .watch-stage { inset: 1rem 0 3.9rem; }
+.studio-stage-label { position: absolute; inset: 1rem 1.3rem auto; display: flex; justify-content: space-between; color: #fffdf4; font: .69rem monospace; letter-spacing: .12em; pointer-events: none; }
+.config-visual figcaption { position: relative; justify-self: stretch; display: flex; justify-content: space-between; gap: 0; z-index: 1; margin: 0 1.3rem .75rem; border-top: 1px solid #ffffff64; }
+.config-visual figcaption button { color: inherit; background: transparent; border: 0; min-height: 44px; padding: .45rem .25rem; font-size: .78rem; }
+.config-visual figcaption button[aria-pressed=true] { text-decoration: underline; text-underline-offset: .35em; }
+.config-panel { background: #242620; color: #f1efe5; min-width: 0; padding: clamp(1.25rem,3vw,3rem); --signal: #ff795a; }
+.config-panel h3 { font: 450 clamp(1.65rem,2.5vw,2.65rem) var(--display); margin: 0 0 1.1rem; }
+.config-panel fieldset { margin: 0 0 1.2rem; padding: 0; border: 0; min-width: 0; }
+.config-panel legend { width: 100%; padding: .75rem 0 .62rem; border-top: 1px solid var(--rule); font-size: .75rem; text-transform: uppercase; font-weight: 760; letter-spacing: .14em; }
+.swatches { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .5rem; }
+.swatch { position: relative; display: grid; justify-content: start; gap: .48rem; min-height: 4rem; font-size: .74rem; line-height: 1.35; cursor: pointer; color: #d4d4cb; }
+.swatch input { position: absolute; inset: 0; margin: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+.swatch:has(input:checked) .swatch-color { outline: 1px solid var(--signal); outline-offset: 3px; }
+.swatch:has(input:checked) .swatch-name { color: #fff; }
+.swatch:has(input:focus-visible) { outline: 2px solid #ffad82; outline-offset: 4px; }
+.swatch-color { display: block; width: 2.3rem; aspect-ratio: 1; border-radius: 50%; border: 1px solid #ffffff51; box-shadow: inset 3px 5px 8px #fff5, inset -3px -6px 10px #0006; }
+.config-summary { font-size: .79rem; color: #dfddd0; margin: 1.2rem 0 .7rem; }
+.config-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem 1rem; }
+.config-actions .action { display: inline-flex; border: 1px solid #f1eee7; background: #f1eee7; color: #181a17; min-height: 44px; align-items: center; padding-inline: .85rem; font-weight: 750; font-size: .76rem; }
+.config-actions .action:hover { background: #f8b497; border-color: #f8b497; }
+.quiet-button { min-height: 44px; background: transparent; border: 0; padding: .45rem .55rem; color: inherit; text-decoration: underline; text-underline-offset: .25em; }
+.share-field { display: block; margin-top: .75rem; width: 100%; padding: .65rem; color: #f1eee7; background: #21231e; border: 1px solid var(--rule); }
+.config-status { min-height: 1.5rem; padding-top: .45rem; font-size: .8rem; color: #ffcfb6; }
+@media(max-width: 850px) { .config-grid { grid-template-columns: minmax(0,1fr); } .config-visual { min-height: clamp(23rem,65vw,36rem); } }
+@media(max-width: 580px) {
+  .config-copy { grid-template-columns: 1fr; gap: .45rem; }
+  .config-copy h2 { max-width: 10ch; }
+}
