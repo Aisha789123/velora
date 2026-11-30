@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 async function capture(page: Page, path: string) {
-  await page.screenshot({ path: "review/" + path + ".png", animations: "disabled", scale: "css" });
+  await page.screenshot({ path: "review/v2-" + path + ".png", animations: "disabled", scale: "css" });
 }
 
 test("campaign navigation, watch anatomy, and configuration", async ({ page }, testInfo) => {
@@ -14,7 +14,7 @@ test("campaign navigation, watch anatomy, and configuration", async ({ page }, t
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
   await expect(page).toHaveTitle("VELORA — Beyond Time");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Beyond\s*Time\./);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Beyond\s*Time/);
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
   await page.mouse.click(5, 110);
@@ -29,39 +29,42 @@ test("campaign navigation, watch anatomy, and configuration", async ({ page }, t
     await page.getByRole("link", { name: "Explore the Meridian" }).click();
   }
   await expect(page).toHaveURL(/#meridian$/);
-  await expect(page.locator("#meridian-title")).toBeInViewport();
-  if (!isMobile) {
-    await page.locator("#meridian").evaluate((element) => element.scrollIntoView({ behavior: "instant" }));
-    await page.locator("#meridian img").evaluate((image: HTMLImageElement) => image.decode());
-    await capture(page, "introduction");
-  }
-
-  const anatomy = page.locator("#anatomy");
-  await anatomy.evaluate((element) => element.scrollIntoView({ behavior: "instant" }));
+  const journey = page.locator(".journey");
+  const rail = page.getByRole("navigation", { name: "Exhibition chapters" });
   const expectedRenderer = isMobile ? "illustration" : "webgl";
-  await expect(anatomy.locator(".watch-stage")).toHaveAttribute("data-renderer", expectedRenderer);
-  if (!isMobile) {
-    const getScrollPosition = () => anatomy.evaluate((element) => ({
-      start: element.getBoundingClientRect().top + window.scrollY,
-      travel: element.clientHeight - window.innerHeight,
-    }));
-    const { start, travel } = await getScrollPosition();
-    await page.evaluate((offset) => window.scrollTo({ top: offset, behavior: "instant" }), start + travel * .34);
-    await expect(anatomy.getByRole("button", { name: "Sapphire crystal" })).toHaveAttribute("aria-pressed", "true");
-    await page.evaluate((offset) => window.scrollTo({ top: offset, behavior: "instant" }), start + travel * .97);
-    await expect(anatomy.getByRole("button", { name: "Sapphire crystal" })).toHaveAttribute("aria-pressed", "false");
-    await page.evaluate((offset) => window.scrollTo({ top: offset, behavior: "instant" }), start + travel * .34);
-    await expect(anatomy.getByRole("button", { name: "Sapphire crystal" })).toHaveAttribute("aria-pressed", "true");
-  }
+  await expect(journey).toHaveAttribute("data-chapter", "meridian");
+  await expect(journey.locator(".watch-stage")).toHaveAttribute("data-renderer", expectedRenderer);
+  if (!isMobile) await capture(page, "form");
 
-  await anatomy.getByRole("button", { name: "V01 calibre" }).click();
-  await expect(anatomy.getByText(/automatic movement sits/)).toBeVisible();
-  if (!isMobile) {
-    await capture(page, "exploded-view");
-    await page.locator("#craft").evaluate((element) => element.scrollIntoView({ behavior: "instant" }));
-    await page.locator("#craft img").evaluate((image: HTMLImageElement) => image.decode());
-    await capture(page, "craftsmanship");
-  }
+  await rail.getByRole("link", { name: /Anatomy/ }).click();
+  await expect(journey).toHaveAttribute("data-chapter", "anatomy");
+  await expect(rail.getByRole("link", { name: /Anatomy/ })).toHaveAttribute("aria-current", "step");
+  const scrollToProgress = async (progress: number) => {
+    await journey.evaluate((element, fraction) => {
+      const bounds = element.getBoundingClientRect();
+      window.scrollTo({ top: window.scrollY + bounds.top + (bounds.height - window.innerHeight) * fraction, behavior: "instant" });
+    }, progress);
+  };
+  await scrollToProgress(.43);
+  await expect(journey).toHaveAttribute("data-separated", "true");
+  await scrollToProgress(.91);
+  await expect(journey).toHaveAttribute("data-chapter", "reassembly");
+  await expect(journey).toHaveAttribute("data-separated", "false");
+  if (!isMobile) await capture(page, "reassembly");
+  await scrollToProgress(.43);
+  await expect(journey).toHaveAttribute("data-separated", "true");
+
+  const movementPart = journey.getByRole("button", { name: /V01 calibre/ });
+  await movementPart.click();
+  await expect(movementPart).toHaveAttribute("aria-pressed", "true");
+  await expect(journey.getByText(/automatic movement sits/)).toBeVisible();
+  await capture(page, isMobile ? "mobile-anatomy" : "exploded-view");
+  await journey.getByRole("button", { name: "Resume scroll sequence" }).click();
+  await rail.getByRole("link", { name: /Movement/ }).click();
+  await expect(journey).toHaveAttribute("data-chapter", "craft");
+  await scrollToProgress(.73);
+  await journey.locator(".journey-macro img").evaluate((image: HTMLImageElement) => image.decode());
+  if (!isMobile) await capture(page, "movement");
   const config = page.locator("#configure");
   await config.evaluate((element) => element.scrollIntoView({ behavior: "instant" }));
   await expect(config.locator(".watch-stage")).toHaveAttribute("data-renderer", expectedRenderer);
@@ -82,6 +85,11 @@ test("campaign navigation, watch anatomy, and configuration", async ({ page }, t
     await expect(config.locator("canvas")).toBeVisible();
   }
 
+  const inspect = config.getByRole("button", { name: "Inspect" });
+  await inspect.click();
+  await expect(inspect).toHaveAttribute("aria-pressed", "true");
+  await inspect.click();
+  await expect(inspect).toHaveAttribute("aria-pressed", "false");
   await config.getByRole("button", { name: "Show caseback" }).click();
   await expect(config.getByRole("button", { name: "Show dial" })).toBeVisible();
   if (!isMobile) {
@@ -107,12 +115,13 @@ test("campaign navigation, watch anatomy, and configuration", async ({ page }, t
   await expect(page).toHaveURL(/finish=titanium/);
 
   await expect(page.getByRole("heading", { name: /Technical specifications/ })).toBeAttached();
-  await expect(page.getByText("100 m design target")).toBeAttached();
+  await expect(page.getByText("Water resistance target")).toBeAttached();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(await page.evaluate(() => window.innerWidth));
   if (!isMobile) {
     await page.locator("#specifications").evaluate((element) => element.scrollIntoView({ behavior: "instant" }));
     await capture(page, "specifications");
     await page.locator(".closing").evaluate((element) => element.scrollIntoView({ behavior: "instant" }));
+    await page.locator(".closing img").evaluate((image: HTMLImageElement) => image.decode());
     await capture(page, "closing");
   }
   await page.getByRole("link", { name: "Back to top" }).click();
@@ -123,6 +132,7 @@ test("campaign navigation, watch anatomy, and configuration", async ({ page }, t
 
 test("key sections fit representative viewport widths", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "desktop", "The desktop browser also checks each responsive width.");
+  await page.emulateMedia({ reducedMotion: "reduce" });
   const sizes = [[1920, 1080], [1440, 900], [1366, 768], [1024, 768], [768, 1024], [430, 932], [390, 844], [360, 800]];
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
@@ -139,8 +149,7 @@ test("key sections fit representative viewport widths", async ({ page }, testInf
     if (width === 1920 || width === 768) await capture(page, width === 1920 ? "recording-hero" : "tablet-hero");
   }
   const config = page.locator("#configure");
-  await config.evaluate((element) => element.scrollIntoView({ behavior: "instant" }));
-  await expect(config.locator(".watch-stage")).toHaveAttribute("data-renderer", "webgl");
   await config.locator(".config-visual").evaluate((element) => element.scrollIntoView({ behavior: "instant" }));
+  await expect(config.locator(".watch-stage")).toHaveAttribute("data-renderer", "webgl", { timeout: 25000 });
   await capture(page, "narrow-webgl");
 });

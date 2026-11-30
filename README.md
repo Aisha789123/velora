@@ -1,50 +1,42 @@
 # VELORA — Beyond Time
 
-A fictional watchmaking campaign for the V01 Meridian. The experience pairs studio photography and ivory editorial layouts with an exploded study of an automatic watch and a configurator.
+VELORA is a fictional watch design and digital exhibition centered on the V01 Meridian. The opening sets the watch on a dark plinth. A single scrolling display moves through form, anatomy, movement and reassembly before handing control to the material studio.
 
 ## Run locally
 
-Use Node.js 20.9 or later and npm. The project was developed on Node.js 24.
+Use Node.js 20.9 or later and npm. Development was verified with Node.js 24.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open http://localhost:3000. The experience runs entirely in the browser.
+Open http://localhost:3000. The application runs entirely in the browser.
 
-## Build and preview
-
-```sh
-npm run build
-npm run preview
-```
-
-Open http://127.0.0.1:3000. Stop the development server first or set `PORT` to use another port. The preview binds to loopback.
-
-Deploy the contents of `out/` to a static host. For a host serving the site under a path such as `/velora`, set `VELORA_BASE_PATH=/velora` before building and use the same value when starting the preview. Set the variable in PowerShell with `$env:VELORA_BASE_PATH = '/velora'`. On GitHub Pages, use a static artifact or an equivalent publishing method that preserves the `_next` directory. The project has no deployment workflow.
-
-## Check the project
+## Production and testing
 
 ```sh
 npm run lint
 npm run typecheck
 npm run build
 npm test
+npm run preview
 ```
 
-The Playwright configuration uses the installed Windows Chrome if present. Otherwise, install Chromium with `npx playwright install chromium`. Set `PLAYWRIGHT_CHROME` to point at a different Chrome executable. The tests start an independent static server and write screenshots under `review/`.
+The preview serves the static export at http://127.0.0.1:3000. Set `PORT` to use another port if a development server is already running. Deploy the contents of `out/` to a static host. To build for a subpath, set `VELORA_BASE_PATH` before building and use the same value for the preview. The project has no public deployment workflow.
 
-## Architecture
+Playwright starts a second static preview. On Windows it uses the installed Chrome when present. Otherwise, run `npx playwright install chromium`. Set `PLAYWRIGHT_CHROME` to point to a different executable. Captures are written to the ignored `review/` directory.
 
-- **Next.js App Router, React and TypeScript.** The campaign, technical specifications and footer prerender as static HTML. The mobile menu, anatomy sequence and configurator hydrate on the client.
-- **Three.js and React Three Fiber.** A shared procedural watch supplies both 3D views. Lathed cases, beveled lugs, a fluted crown, concentric dial texture, handset, strap geometry and visible gears render with a studio reflection environment. In standard motion mode the hands show the browser's local time. Scenes load near the viewport and release their rendering context when they leave it.
-- **Native scroll and CSS.** The anatomy section separates and reassembles five watch layers as you scroll. Each layer also has a button and text description. Reduced-motion mode lets visitors inspect the layers without the pinned scroll sequence.
-- **Configuration.** Three case finishes, three dial colors and three straps update the model. The latest configuration stays in browser storage when available. A share link encodes the options in the URL and can be copied manually when clipboard permissions are unavailable. Reset restores the campaign configuration.
-- **Illustrated fallback.** A local SVG responds to the same options, rotation controls and anatomy layers when WebGL 2 cannot initialize. Its rotation is an illustrated approximation. The photographic concept studies and the geometric model have different levels of surface detail.
+## Rendering and interaction
 
-See [ASSETS.md](ASSETS.md) for sources and licenses. VELORA is an independent fictional watch design and digital experience. All specifications are design targets.
+- **Next.js, React and TypeScript** prerender the static application. The gallery rail uses fragment links and preserves native scroll behavior.
+- **Three.js and React Three Fiber** render the watch in a single persistent exhibition stage. Scroll position controls the lens, yaw and staggered separation of the assembly. A local macro study blends over the rear view during the movement chapter.
+- **The shared geometric model** uses curved lugs and strap, grooved crown, layered surfaces, pointed indices, a visible rotor, bridges and jewel settings. Locally constructed softboxes provide its reflections. The three-piece bracelet uses instanced geometry.
+- **The studio** supports three case finishes, three dials and three straps. Visitors can rotate or inspect the watch and switch between the dial and caseback. Configuration persists locally and can be shared using a link. The URL takes precedence over saved state.
+- **Reduced motion and fallback** retain the chapter links and part selection. The SVG illustration supports configuration changes and approximates rotation when WebGL 2 is unavailable. The photographic studies interpret the same design at a level of surface detail beyond the live model.
+
+The animated movement is a visual design study. It does not simulate a mechanically validated calibre. All dimensions and specifications are fictional design targets. See [ASSETS.md](ASSETS.md) for imagery and font sources.
 
 ## Recording
 
-Use a 1920 × 1080 viewport with standard motion enabled. Hold on the opening, select **Explore the Meridian**, and scroll through the ivory introduction. Continue into **Anatomy of precision** slowly enough to see the watch separate and reassemble. Pause on the craftsmanship macro. In the design studio, change the finish, dial and strap before selecting **Show caseback**. End on **Time is yours.**
+At 1920 × 1080, hold on the plinth, then enter Form. Scroll steadily into Anatomy, select the calibre, resume the sequence, and pass through the movement macro into Reassembly. Open the studio, choose graphite or bronze, change the strap, then use Inspect and Show caseback. End on the illuminated side profile.

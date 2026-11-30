@@ -1,23 +1,19 @@
 # Development progress
 
-## Delivered
+VELORA 2.0 continues from the original release at `8340dca` in the same private repository.
 
-- Brand identity, self-hosted type and three original campaign studies.
-- Responsive campaign with product introduction, craftsmanship, specifications and closing composition.
-- Procedural Meridian watch with local-time hands, studio reflections, caseback and interchangeable straps.
-- Reversible exploded view with five layer controls and a reduced-motion presentation.
-- Configurator with three finish, dial and strap options, front and rear views, browser persistence, reset and share links.
-- An illustrated fallback that supports the same materials and controls.
+- Checked the existing checkout and dependencies. Reviewed the Cartier and TAG Heuer studio case studies. The Watch by 60fps returned its loading view through the web reader. [Immersive Garden](https://immersive-g.com/projects/cartier-watches-and-wonders-24/) · [Bonhomme](https://bonhommeparis.com/en/projects/th-carrera-60)
+- Prototyped the new opening in the browser. Revised the portrait crop after the 390 × 844 capture clipped the crown.
+- Reconstructed the model's straps, lugs, bezel, dial markers, movement bridges and reflections. Retained its configuration data and local-time hands.
+- Connected Form, Anatomy, Movement and Reassembly in one native-scroll track. Rebuilt the material studio, specification register and closing shot.
+- Replaced individual bracelet draw calls with two instanced groups. Opened the clasp for rear inspection so the band leaves the calibre in view.
 
 ## Release checks
 
-- Reinstalled dependencies with `npm ci --offline --cache .cache/npm` using the populated local npm cache.
-- Production export, TypeScript and ESLint passed.
-- `npm run dev` and the production preview both returned HTTP 200 over loopback.
-- Playwright passed three checks. The viewport-only check runs once in desktop Chrome. It covers all eight requested viewport sizes, including a 360 px WebGL render. The mobile experience test uses reduced motion with WebGL disabled.
-- Inspected the captured campaign, anatomy, craftsmanship, configurator, caseback and specification screens, including desktop, tablet and mobile compositions. Captures are kept locally in the ignored `review/` directory.
-- In three fresh desktop Chrome contexts on the loopback production preview, median FCP was 1.28 s and median LCP was 1.84 s. The initial page transferred 594 KiB across 15 requests with gzip enabled. These timings are local measurements without network throttling.
+- Dependency inventory, static production build, ESLint and TypeScript verification completed.
+- Playwright passed three checks covering desktop WebGL, mobile reduced motion with WebGL disabled, and fit at all eight requested viewport sizes. The width check runs once and includes a live 360-pixel studio render.
+- Inspected 15 browser captures of the opening, scroll chapters, studio, caseback, specifications, ending and mobile states. Prototype and release captures remain under the ignored `review/` directory.
+- The production preview returned HTTP 200 at http://127.0.0.1:3000/.
+- Three cold, unthrottled Chrome runs over loopback recorded LCPs of 2.96 s, 1.41 s and 1.55 s. Median transfer was 574 KiB, with an 816 KiB outlier. The preceding release reported 1.84 s median LCP and 594 KiB transfer.
 
-## Known limits
-
-Chrome testing used software WebGL and browser emulation. Device GPU frame rates and Safari were outside the release checks. VELORA is a fictional concept, and its live geometry and generated concept photographs have different levels of surface detail.
+The interactive calibre is a visual design study. The browser checks used Chrome with software WebGL. Physical GPU performance and Safari remain unverified.
