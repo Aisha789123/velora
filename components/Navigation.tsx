@@ -5,7 +5,7 @@ import { useState } from "react";
 const links = [
   ["#time-studio", "Time Studio"],
   ["#anatomy", "Anatomy"],
-  ["#craft", "Movement"],
+  ["#craftsmanship", "Craft"],
 ];
 
 export function Navigation() {

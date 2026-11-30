@@ -57,8 +57,8 @@ export function WatchConfigurator() {
     <section className="configurator" id="configure" aria-labelledby="configure-title">
       <div className="shell config-grid">
         <div className="config-copy">
-          <p className="technical-label">06 / Individuality</p>
-          <h2 id="configure-title">The Meridian Studio</h2>
+          <p className="technical-label">05 / Individuality</p>
+          <h2 id="configure-title">An object of your own.</h2>
         </div>
         <figure className="config-visual" data-finish={configuration.finish} data-dial={configuration.dial} data-strap={configuration.strap}>
           <div className="studio-stage-label"><span>V01 / MERIDIAN</span><span>{rear ? "CASEBACK / CLASP OPEN" : "DIAL"}</span></div>
@@ -71,7 +71,7 @@ export function WatchConfigurator() {
           </figcaption>
         </figure>
         <div className="config-panel">
-          <h3>Material selection</h3>
+          <h3>Your Meridian</h3>
           {optionGroups.map((group) => (
             <fieldset key={group}>
               <legend>{optionLabels[group]}</legend>

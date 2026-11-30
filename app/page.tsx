@@ -1,5 +1,7 @@
 import Image from "next/image";
 import { GalleryOpening } from "../components/GalleryOpening";
+import { CraftExhibition } from "../components/CraftExhibition";
+import { LocalClock } from "../components/LocalClock";
 import { TimeStudio } from "../components/TimeStudio";
 import { ProductJourney } from "../components/ProductJourney";
 import { WatchConfigurator } from "../components/WatchConfigurator";
@@ -26,6 +28,7 @@ export default function Home() {
       <main id="main-content">
         <TimeStudio />
         <ProductJourney />
+        <CraftExhibition />
         <WatchConfigurator />
         <section className="specifications" id="specifications" aria-labelledby="specifications-title">
           <div className="shell specification-layout">
@@ -46,9 +49,10 @@ export default function Home() {
         <section className="closing" aria-labelledby="closing-title">
           <Image src={closing} alt="Side profile of the Meridian, with a grazing highlight on the titanium crown and bevel" fill sizes="100vw" />
           <div className="closing-copy shell">
-            <p className="technical-label">Meridian / V01</p>
-            <h2 id="closing-title">Time is yours.</h2>
-            <a className="outline-action" href="#configure">Return to the studio</a>
+            <p className="technical-label">06 / Meridian V01</p>
+            <h2 id="closing-title">Time is<br />never still.</h2>
+            <a className="outline-action" href="#time-studio">Return to the Time Studio</a>
+            <div className="closing-live"><span>Local time</span><LocalClock /></div>
           </div>
         </section>
       </main>

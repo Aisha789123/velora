@@ -64,7 +64,7 @@ export function ProductJourney() {
   }, []);
 
   return (
-    <section className="journey" ref={track} aria-labelledby="journey-title" data-chapter={chapter.anchor} data-separated={separation > .6}>
+    <section className="journey" ref={track} aria-labelledby="journey-title" data-chapter={chapter.anchor} data-separated={separation > .6} data-macro={macroOpacity > .5}>
       {chapters.map((item) => <div key={item.anchor} className="chapter-anchor" id={item.anchor} style={{ top: `calc(var(--track) * ${item.start})` }} />)}
       <div className="journey-stage">
         <div className="journey-instrument" aria-hidden="true"><div /><div /></div>
@@ -78,14 +78,14 @@ export function ProductJourney() {
         <div className="journey-shade" aria-hidden="true" />
         <nav className="chapter-rail" aria-label="Exhibition chapters">
           {chapters.map((item,index) => <a key={item.anchor} href={"#" + item.anchor} aria-current={index === activeIndex ? "step" : undefined}
-            onClick={() => setSelectedPart(null)}><span>{String(index + 2).padStart(2,"0")}</span>{item.title}</a>)}
-          <a href="#configure"><span>06</span>Studio</a>
+            onClick={() => setSelectedPart(null)}><span>{String(index + 1).padStart(2,"0")}</span>{item.title}</a>)}
+          <a href="#craftsmanship"><span>04</span>Surfaces</a>
         </nav>
         <div className="chapter-copy">
-          <p className="technical-label">{chapter.subtitle}</p>
+          <p className="technical-label">03 / {chapter.subtitle}</p>
           <h2 id="journey-title">{chapter.title}</h2>
           <p>{chapter.description}</p>
-          {activeIndex === 3 && <a className="outline-action" href="#configure">Enter the studio</a>}
+          {activeIndex === 3 && <a className="outline-action" href="#configure">Make it yours</a>}
         </div>
         {activeIndex === 1 && (
           <aside className="component-catalog" aria-label="Watch components">

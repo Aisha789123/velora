@@ -6,6 +6,7 @@ import "./opening.css";
 import "./time.css";
 import "./journey.css";
 import "./studio.css";
+import "./exhibition.css";
 
 export const metadata: Metadata = {
   title: "VELORA — The Art of Time",
