@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { CanvasTexture, DoubleSide, MathUtils, Shape, SRGBColorSpace, Vector2 } from "three";
 import type { Group } from "three";
+import { handAngles, localMinutes } from "./time-study";
 import { StrapAssembly } from "./StrapAssembly";
 import { getOption } from "./watch-data";
 import type { WatchView } from "./WatchStage";
@@ -105,7 +106,7 @@ function Gear({ radius, teeth, position, index, reducedMotion }: {
   </group>;
 }
 
-export function WatchModel({ configuration, separation = 0, anatomy = false, activePart = -1, angle = 0, chapterYaw, rear = false, reducedMotion }: WatchView & { reducedMotion: boolean }) {
+export function WatchModel({ configuration, separation = 0, anatomy = false, activePart = -1, angle = 0, chapterYaw, rear = false, clockMinutes, reducedMotion }: WatchView & { reducedMotion: boolean }) {
   const body = useRef<Group>(null);
   const sceneOffset = useRef<Group>(null);
   const minute = useRef<Group>(null);
@@ -124,11 +125,10 @@ export function WatchModel({ configuration, separation = 0, anatomy = false, act
     body.current.rotation.y = ease(body.current.rotation.y, anatomy ? (chapterYaw ?? -.32 - separation * .77) : -.29 + angle + (reducedMotion ? 0 : pointer.x * .16));
     body.current.rotation.z = ease(body.current.rotation.z, anatomy ? -.22 + separation * .06 : -.19);
     sceneOffset.current.position.x = ease(sceneOffset.current.position.x, separation * .17);
-    const now = new Date();
-    const seconds = now.getSeconds() + now.getMilliseconds() / 1000;
-    if (second.current) second.current.rotation.z = reducedMotion ? 2.35 : -seconds * Math.PI / 30;
-    if (minute.current) minute.current.rotation.z = reducedMotion ? -.85 : -(now.getMinutes() + seconds / 60) * Math.PI / 30;
-    if (hour.current) hour.current.rotation.z = reducedMotion ? .95 : -(now.getHours() % 12 + now.getMinutes() / 60) * Math.PI / 6;
+    const [hourRotation, minuteRotation, secondRotation] = handAngles(clockMinutes ?? (reducedMotion ? 608 : localMinutes()));
+    if (second.current) second.current.rotation.z = secondRotation;
+    if (minute.current) minute.current.rotation.z = minuteRotation;
+    if (hour.current) hour.current.rotation.z = hourRotation;
   });
 
   const shift = (offset: number) => {

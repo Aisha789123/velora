@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { GalleryOpening } from "../components/GalleryOpening";
+import { TimeStudio } from "../components/TimeStudio";
 import { ProductJourney } from "../components/ProductJourney";
 import { WatchConfigurator } from "../components/WatchConfigurator";
 import closing from "../public/after-hours.webp";
@@ -23,6 +24,7 @@ export default function Home() {
       <a className="skip-link" href="#main-content">Skip to content</a>
       <GalleryOpening />
       <main id="main-content">
+        <TimeStudio />
         <ProductJourney />
         <WatchConfigurator />
         <section className="specifications" id="specifications" aria-labelledby="specifications-title">

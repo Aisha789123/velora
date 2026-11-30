@@ -3,11 +3,12 @@ import "@fontsource-variable/manrope";
 import "@fontsource-variable/bodoni-moda";
 import "./globals.css";
 import "./opening.css";
+import "./time.css";
 import "./journey.css";
 import "./studio.css";
 
 export const metadata: Metadata = {
-  title: "VELORA — Beyond Time",
+  title: "VELORA — The Art of Time",
   description: "Explore the V01 Meridian, an independent fictional watch design in titanium.",
   icons: { icon: (process.env.VELORA_BASE_PATH || "") + "/velora.svg" },
 };

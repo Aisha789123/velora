@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 const links = [
-  ["#meridian", "The Meridian"],
+  ["#time-studio", "Time Studio"],
   ["#anatomy", "Anatomy"],
   ["#craft", "Movement"],
 ];

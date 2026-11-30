@@ -29,6 +29,8 @@ export type WatchView = {
   activePart?: number;
   angle?: number;
   zoom?: number;
+  clockMinutes?: number;
+  daylight?: ReturnType<typeof import("./time-study").sampleLight>;
   chapterYaw?: number;
 };
 

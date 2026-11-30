@@ -1,0 +1,53 @@
+.time-studio {
+  display: grid; grid-template-columns: 1fr 1.6fr 1fr; grid-template-rows: 1fr auto; align-items: center;
+  position: relative; isolation: isolate; overflow: clip; padding: clamp(2rem,5vw,5.5rem) var(--gutter) clamp(1.8rem,3.5vw,4rem);
+  min-height: min(56rem, 100svh); color: var(--scene-ink); background: var(--sky);
+}
+.time-studio::after { content: ""; position: absolute; inset: 67% 0 0; z-index: -2; background: var(--floor); border-top: 1px solid #30302735; }
+.time-header { z-index: 1; align-self: start; padding-top: 1rem; }
+.time-header .technical-label { color: currentColor; }
+.time-header h2 { font-family: var(--display); font-weight: 500; letter-spacing: -.067em; font-size: clamp(2.8rem,5.95vw,7rem); line-height: .91; margin-block: 1.3rem .9rem; }
+.time-header > p:last-child { max-width: 25ch; font-size: clamp(.9rem,1.15vw,1.12rem); }
+.time-object { position: relative; min-height: clamp(24rem,45vw,42rem); align-self: stretch; z-index: 0; grid-row: 1; grid-column: 2; }
+.time-object .watch-stage { inset: 2% -9% 0; }
+.time-orbit { position: absolute; inset: 8% 0 10%; margin: auto; width: min(97%,34rem); aspect-ratio: 1; min-height: 0; height: auto; border-radius: 50%; border: 1px solid currentColor; opacity: .36; pointer-events: none; }
+.time-orbit span { position: absolute; font: 700 .75rem monospace; }
+.time-orbit span:nth-child(1) { left: 50%; top: -.9rem; transform: translateX(-50%); }
+.time-orbit span:nth-child(2) { top: 50%; right: -1.45rem; }
+.time-orbit span:nth-child(3) { top: 50%; left: -1.45rem; }
+.time-orbit span:nth-child(4) { left: 50%; bottom: -.9rem; transform: translateX(-50%); }
+.time-shadow { position: absolute; width: 52%; height: 10%; left: 26%; bottom: 11%; background: #120f0b; opacity: var(--shadow-opacity); filter: blur(16px); border-radius: 50%; transform: translateX(calc(var(--light-x) * -4%)) skewX(calc(var(--light-x) * -8deg)); }
+.time-readout { align-self: center; justify-self: end; z-index: 1; text-align: right; }
+.time-readout span { text-transform: uppercase; font-weight: 780; letter-spacing: .14em; font-size: .8rem; }
+.time-readout output { display: block; font: 560 clamp(2.7rem,6.1vw,7.7rem)/.95 var(--sans); font-variant-numeric: tabular-nums; letter-spacing: -.10em; padding-right: .08em; white-space: nowrap; margin-top: .4rem; }
+.time-console { grid-column: 1/-1; position: relative; border-top: 1px solid color-mix(in srgb,currentColor 48%, transparent); display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 1rem; row-gap: .35rem; padding-top: .9rem; }
+.time-console > label { font-weight: 800; text-transform: uppercase; letter-spacing: .1em; font-size: .72rem; }
+.time-console input { grid-column: 1/-1; grid-row: 2; width: 100%; margin: 0; height: 44px; appearance: none; background: transparent; cursor: ew-resize; color: inherit; }
+.time-console input::-webkit-slider-runnable-track { height: 10px; background: repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px calc(100% / 48)); border-bottom: 1px solid currentColor; }
+.time-console input::-moz-range-track { height: 10px; background: repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px calc(100% / 48)); border-bottom: 1px solid currentColor; }
+.time-console input::-webkit-slider-thumb { appearance: none; width: 13px; height: 28px; margin-top: -10px; border: 2px solid var(--sky); background: currentColor; border-radius: 1px; }
+.time-console input::-moz-range-thumb { width: 12px; height: 24px; border: 2px solid var(--sky); background: currentColor; border-radius: 1px; }
+.time-presets { grid-column: 1/-1; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .7rem; }
+.time-presets button, .local-time-button { background: transparent; border: 0; color: inherit; min-height: 44px; text-align: left; padding: .2rem .1rem; }
+.time-presets button { border-bottom: 1px solid color-mix(in srgb,currentColor 30%,transparent); }
+.time-presets button[aria-pressed=true] { border-bottom: 3px solid currentColor; }
+.time-presets button span { display: block; font: .79rem monospace; margin-bottom: .22rem; }
+.time-presets button strong { display: block; font-size: .88rem; }
+.local-time-button { grid-row: 1; grid-column: 2; text-decoration: underline; text-underline-offset: 3px; font-size: .89rem; }
+@media (max-width: 760px) {
+  .time-studio { grid-template-columns: 1fr auto; grid-template-rows: auto 1fr auto; min-height: auto; }
+  .time-header { padding-top: 0; }
+  .time-header h2 { font-size: clamp(2.55rem,9.7vw,4.8rem); margin-top: .8rem; }
+  .time-header > p:last-child { width: min(18ch,100%); }
+  .time-readout { grid-area: 1/2; align-self: start; padding-top: .3rem; }
+  .time-readout span { font-size: .63rem; }
+  .time-readout output { font-size: clamp(2.65rem,9.4vw,4.5rem); }
+  .time-object { grid-area: 2/1/3/-1; min-height: clamp(19rem,76vw,32rem); }
+  .time-orbit { width: min(71%,24rem); }
+  .time-presets { gap: .35rem; }
+  .time-presets button strong, .local-time-button { font-size: .76rem; }
+}
+.time-console { color: var(--floor-ink); }
+.time-orbit { inset: 50% auto auto 50%; margin: 0; transform: translate(-50%,-50%); }
+.time-orbit i { position: absolute; inset: 0; transform: rotate(var(--sun-angle)); }
+.time-orbit i::before { content: ""; position: absolute; top: -.29rem; left: calc(50% - .29rem); width: .58rem; height: .58rem; border-radius: 50%; background: currentColor; }

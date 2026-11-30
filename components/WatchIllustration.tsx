@@ -1,5 +1,6 @@
 "use client";
 
+import { handAngles } from "./time-study";
 import { useId } from "react";
 import { getOption, type Configuration } from "./watch-data";
 
@@ -7,13 +8,14 @@ const hours = Array.from({ length: 12 }, (_, index) => index);
 const grooves = Array.from({ length: 29 }, (_, index) => 12 + index * 3);
 const gears = [[-26, -25, 27], [28, -8, 32], [-16, 37, 23], [36, 49, 15]];
 
-export function WatchIllustration({ configuration, separation = 0, rear = false, angle = 0, activePart = -1, anatomy = false }: {
+export function WatchIllustration({ configuration, separation = 0, rear = false, angle = 0, activePart = -1, anatomy = false, clockMinutes }: {
   configuration: Configuration;
   separation?: number;
   rear?: boolean;
   angle?: number;
   activePart?: number;
   anatomy?: boolean;
+  clockMinutes?: number;
 }) {
   const id = useId();
   const finish = getOption("finish", configuration.finish).color;
@@ -64,8 +66,11 @@ export function WatchIllustration({ configuration, separation = 0, rear = false,
             <text y="47" fill={dialText} textAnchor="middle" fontSize="5.5" letterSpacing="2">MERIDIAN V01</text>
           </g>
           <g transform={layer(52)} className={activePart === 1 ? "illustration-highlight" : undefined}>
-            <path d="M0 0L-53 -38 -13 -3 0 5Z M0 0L68 -49 13 -5 0 5Z" fill="#e0ddd2" stroke="#8e9089" />
-            <path d="M-48 55L16 -18" stroke="#bc9363" strokeWidth="1.5" />
+            {clockMinutes === undefined ? <path d="M0 0L-53 -38 -13 -3 0 5Z M0 0L68 -49 13 -5 0 5Z" fill="#e0ddd2" stroke="#8e9089" /> :
+              handAngles(clockMinutes).map((angle, index) => <path key={index} transform={`rotate(${-angle * 180 / Math.PI})`}
+                d={index === 2 ? "M-1 15V-79h2v94Z" : index === 1 ? "M-4 8L-6 -14 0 -78 6 -14 4 8Z" : "M-5 8L-8 -12 0 -55 8 -12 5 8Z"}
+                fill={index === 2 ? "#b08459" : "#e0ddd2"} />)}
+            {clockMinutes === undefined && <path d="M-48 55L16 -18" stroke="#bc9363" strokeWidth="1.5" />}
             <circle r="5" fill="#d2c8b6" />
           </g>
           <g transform={layer(123)} className={activePart === 0 ? "illustration-highlight" : undefined}>

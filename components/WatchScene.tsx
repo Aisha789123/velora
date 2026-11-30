@@ -3,7 +3,7 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Component, useEffect } from "react";
 import type { ReactNode } from "react";
-import { PMREMGenerator } from "three";
+import { Color, PMREMGenerator } from "three";
 import type { Scene, Texture } from "three";
 import { createStudioEnvironment } from "./studio-environment";
 import { WatchModel } from "./WatchModel";
@@ -29,7 +29,11 @@ function setStudioEnvironment(scene: Scene, texture: Texture | null) {
   scene.environmentIntensity = 1.0;
 }
 
-function Studio({ onAvailability, inView, reducedMotion, anatomy, zoom = 1 }: Pick<SceneProps, "onAvailability" | "inView" | "reducedMotion" | "anatomy" | "zoom">) {
+function setReflectionStrength(scene: Scene, intensity: number) {
+  scene.environmentIntensity = intensity;
+}
+
+function Studio({ onAvailability, inView, reducedMotion, anatomy, zoom = 1, daylight }: Pick<SceneProps, "onAvailability" | "inView" | "reducedMotion" | "anatomy" | "zoom" | "daylight">) {
   const { gl, scene, invalidate, size, camera } = useThree();
 
   useEffect(() => {
@@ -59,13 +63,18 @@ function Studio({ onAvailability, inView, reducedMotion, anatomy, zoom = 1 }: Pi
     };
   }, [gl, scene, invalidate, onAvailability]);
 
+  useEffect(() => {
+    if (daylight) setReflectionStrength(scene, daylight.reflection);
+    invalidate();
+  }, [daylight, scene, invalidate]);
+
   useFrame(() => {
     if (inView && !reducedMotion) invalidate();
   });
 
   return <>
-    <ambientLight intensity={.19} />
-    <directionalLight color="#fff4e5" intensity={1.52} position={[-3, 5, 6]} />
+    <ambientLight intensity={daylight ? .32 : .19} />
+    <directionalLight color={daylight ? new Color(daylight.colors[0]).lerp(new Color(daylight.colors[1]), daylight.mix) : "#fff4e5"} intensity={daylight?.intensity ?? 1.52} position={daylight ? [daylight.x, daylight.y, 3.6] : [-3, 5, 6]} />
     <directionalLight color="#dce4e2" intensity={.65} position={[5, -1, 4]} />
     <directionalLight color="#edc08a" intensity={1.35} position={[1, 3, -5]} />
   </>;
