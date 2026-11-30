@@ -28,6 +28,8 @@ export type WatchView = {
   anatomy?: boolean;
   activePart?: number;
   angle?: number;
+  zoom?: number;
+  chapterYaw?: number;
 };
 
 export function WatchStage(props: WatchView) {
@@ -55,7 +57,7 @@ export function WatchStage(props: WatchView) {
 
   return (
     <div className="watch-stage" ref={stage} data-renderer={showCanvas ? "webgl" : "illustration"} aria-hidden="true">
-      <div className="watch-fallback" hidden={showCanvas}><WatchIllustration {...props} /></div>
+      <div className="watch-fallback" hidden={showCanvas} style={{ transform: `scale(${props.zoom ?? 1})` }}><WatchIllustration {...props} /></div>
       {inView && <WatchScene {...props} inView={inView} reducedMotion={reducedMotion} onAvailability={setShowCanvas} />}
     </div>
   );

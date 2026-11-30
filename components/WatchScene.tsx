@@ -5,7 +5,7 @@ import { Component, useEffect } from "react";
 import type { ReactNode } from "react";
 import { PMREMGenerator } from "three";
 import type { Scene, Texture } from "three";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { createStudioEnvironment } from "./studio-environment";
 import { WatchModel } from "./WatchModel";
 import type { WatchView } from "./WatchStage";
 
@@ -26,21 +26,22 @@ class RendererBoundary extends Component<{ children: ReactNode; onAvailability: 
 
 function setStudioEnvironment(scene: Scene, texture: Texture | null) {
   scene.environment = texture;
-  scene.environmentIntensity = .9;
+  scene.environmentIntensity = 1.0;
 }
 
-function Studio({ onAvailability, inView, reducedMotion, anatomy }: Pick<SceneProps, "onAvailability" | "inView" | "reducedMotion" | "anatomy">) {
+function Studio({ onAvailability, inView, reducedMotion, anatomy, zoom = 1 }: Pick<SceneProps, "onAvailability" | "inView" | "reducedMotion" | "anatomy" | "zoom">) {
   const { gl, scene, invalidate, size, camera } = useThree();
 
   useEffect(() => {
-    if (anatomy) camera.position.setZ(size.width / size.height > 1.5 ? 6.9 : 8.2);
+    const distance = anatomy ? (size.width / size.height > 1.3 ? 6.1 : 8.3) : (size.width / size.height > .85 ? 6.15 : 7.55);
+    camera.position.setZ(distance / zoom);
     invalidate();
-  }, [anatomy, camera, invalidate, size]);
+  }, [anatomy, camera, invalidate, size, zoom]);
 
   useEffect(() => {
-    const studio = new RoomEnvironment();
+    const studio = createStudioEnvironment();
     const generator = new PMREMGenerator(gl);
-    const reflections = generator.fromScene(studio, .055);
+    const reflections = generator.fromScene(studio.scene, .028, .1, 30, { size: 128 });
     setStudioEnvironment(scene, reflections.texture);
     studio.dispose();
     generator.dispose();
@@ -63,17 +64,17 @@ function Studio({ onAvailability, inView, reducedMotion, anatomy }: Pick<ScenePr
   });
 
   return <>
-    <ambientLight intensity={.58} />
-    <directionalLight color="#fff4e5" intensity={2.85} position={[-3, 5, 6]} />
-    <directionalLight color="#dce4e2" intensity={1.35} position={[5, -1, 4]} />
-    <directionalLight color="#edc08a" intensity={2.1} position={[1, 3, -5]} />
+    <ambientLight intensity={.19} />
+    <directionalLight color="#fff4e5" intensity={1.52} position={[-3, 5, 6]} />
+    <directionalLight color="#dce4e2" intensity={.65} position={[5, -1, 4]} />
+    <directionalLight color="#edc08a" intensity={1.35} position={[1, 3, -5]} />
   </>;
 }
 
 export default function WatchScene(props: SceneProps) {
   return (
     <RendererBoundary onAvailability={props.onAvailability}>
-      <Canvas fallback={<span />} dpr={[1, 1.5]} frameloop="demand"
+      <Canvas fallback={<span />} dpr={[1, 1.35]} frameloop="demand"
         camera={{ position: [0, 0, 8.2], fov: props.anatomy ? 35 : 33 }}
         gl={{ alpha: true, antialias: true }}>
         <Studio {...props} />
