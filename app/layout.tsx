@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import "@fontsource-variable/manrope";
 import "@fontsource-variable/bodoni-moda";
-import "@fontsource-variable/bodoni-moda/wght-italic.css";
 import "./globals.css";
 import "./opening.css";
+import "./journey.css";
+import "./studio.css";
 
 export const metadata: Metadata = {
   title: "VELORA — Beyond Time",

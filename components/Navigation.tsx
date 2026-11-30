@@ -5,7 +5,7 @@ import { useState } from "react";
 const links = [
   ["#meridian", "The Meridian"],
   ["#anatomy", "Anatomy"],
-  ["#craft", "Craft"],
+  ["#craft", "Movement"],
 ];
 
 export function Navigation() {
@@ -23,7 +23,7 @@ export function Navigation() {
           }
         }}>
         {links.map(([href, label]) => <a key={href} href={href} onClick={() => setIsOpen(false)}>{label}</a>)}
-        <a className="nav-configure" href="#configure" onClick={() => setIsOpen(false)}>Configure</a>
+        <a className="nav-configure" href="#configure" onClick={() => setIsOpen(false)}>Studio</a>
       </nav>
     </header>
   );

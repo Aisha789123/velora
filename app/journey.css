@@ -1,0 +1,54 @@
+.journey { --track: 234svh; position: relative; min-height: calc(100svh + var(--track)); background: #181917; }
+.chapter-anchor { position: absolute; left: 0; width: 1px; height: 1px; }
+.journey-stage { position: sticky; top: 0; height: 100svh; min-height: 34rem; isolation: isolate; overflow: clip; background: radial-gradient(ellipse at 53% 48%, #3a3c34, #171916 66%); }
+.journey-instrument { position: absolute; inset: 14% 16%; display: grid; place-items: center; pointer-events: none; opacity: .3; }
+.journey-instrument::before, .journey-instrument::after { content: ""; position: absolute; background: #8c9380; }
+.journey-instrument::before { width: 100%; height: 1px; }
+.journey-instrument::after { width: 1px; height: 100%; }
+.journey-instrument div { grid-area: 1/1; height: 94%; aspect-ratio: 1; border: 1px solid #878a7e; border-radius: 50%; }
+.journey-instrument div:first-child { height: 74%; border-style: dashed; }
+.journey-watch { position: absolute; inset: 4% 4% 6%; }
+.journey-macro, .journey-macro img, .journey-shade { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.journey-macro { opacity: 0; transition: opacity .5s ease; }
+.journey-macro img { object-fit: cover; object-position: 63% 47%; }
+.journey-shade { background: linear-gradient(0deg,#141612df,transparent 37%, transparent 85%,#1516119c); }
+.chapter-rail { position: absolute; inset: 1.8rem var(--gutter) auto; display: flex; justify-content: space-between; border-top: 1px solid #eeece443; }
+.chapter-rail a { display: flex; min-height: 44px; align-items: center; gap: .6rem; font-size: .8rem; color: #dfddd0; }
+.chapter-rail a span, .component-catalog button span { font: .68rem monospace; color: #bcbcaf; }
+.chapter-rail a[aria-current] { border-top: 2px solid var(--signal); color: #fff; }
+.chapter-rail a[aria-current] span { color: var(--signal); }
+.chapter-copy { position: absolute; left: var(--gutter); bottom: clamp(2.2rem, 7vh, 5rem); width: min(28rem,36%); }
+.technical-label { font-size: .7rem; color: var(--signal); text-transform: uppercase; letter-spacing: .18em; font-weight: 800; margin-bottom: .55rem; }
+.chapter-copy h2 { font-family: var(--sans); font-size: clamp(3rem,7vw,8rem); font-weight: 510; line-height: .92; letter-spacing: -.085em; margin-bottom: .9rem; }
+.journey[data-chapter="anatomy"] .chapter-copy h2 { font-size: clamp(3rem, 5.7vw, 6.8rem); }
+.chapter-copy > p:last-of-type { color: #e6e3d8; font-size: .88rem; max-width: 27ch; }
+.outline-action { display: inline-flex; min-height: 44px; align-items: center; border-bottom: 1px solid var(--signal); margin-top: .45rem; color: inherit; font-size: .85rem; }
+.component-catalog { position: absolute; right: var(--gutter); bottom: clamp(2.2rem, 7vh, 5rem); width: clamp(10rem, 18vw, 16rem); }
+.component-catalog button { display: flex; align-items: center; gap: .68rem; min-height: 44px; width: 100%; color: #e6e3d8; background: #151711a8; border: 0; border-top: 1px solid #ffffff37; text-align: left; padding: .45rem .65rem; font-size: .8rem; }
+.component-catalog button[aria-pressed=true] { position: relative; color: #ff9b86; border-color: var(--signal); }
+@media(min-width: 950px) { .component-catalog button[aria-pressed=true]::before { content: ""; position: absolute; top: -1px; right: 100%; width: min(9vw, 9rem); border-top: 1px solid var(--signal); } }
+.component-catalog p { font-size: .74rem; color: #d8d6c9; background: #151711a8; min-height: 2.8rem; padding: .52rem .65rem; }
+.journey-progress { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 1.35rem; height: 1px; background: #e5e2d257; }
+.journey-progress i { display: block; background: var(--signal); height: 2px; transform-origin: left center; }
+@media(max-width: 680px) {
+  .journey { --track: 186svh; }
+  .journey-stage { min-height: 36rem; }
+  .journey-watch { inset: 12% -5% 34%; }
+  .journey-instrument { inset: 16% 5% 41%; }
+  .chapter-rail { top: 1rem; gap: .4rem; }
+  .chapter-rail a { flex-direction: column; justify-content: center; gap: .16rem; font-size: .65rem; }
+  .chapter-copy { bottom: 2.3rem; width: calc(100% - 2 * var(--gutter)); }
+  .chapter-copy > p:last-of-type { max-width: 34ch; }
+  .journey[data-chapter="anatomy"] .chapter-copy, .journey:has(.component-catalog) .chapter-copy { bottom: 11.9rem; }
+  .journey:has(.component-catalog) .journey-watch { bottom: 47%; }
+  .component-catalog { bottom: 2.05rem; display: grid; grid-template-columns: 1fr 1fr; width: calc(100% - 2 * var(--gutter)); }
+  .component-catalog button { padding: .18rem .35rem; min-height: 42px; font-size: .73rem; }
+  .component-catalog p { grid-column: 2; padding: .25rem .35rem; min-height: 42px; }
+  .component-catalog .quiet-button { grid-column: 1 / -1; }
+  .journey:has(.component-catalog .quiet-button) .chapter-copy { bottom: 14.4rem; }
+  .journey-macro img { object-position: 53% 50%; }
+  .journey-shade { background: linear-gradient(0deg,#151611f0,transparent 58%,transparent 72%,#151611b8); }
+}
+@media (max-height: 640px) and (max-width: 680px) {
+  .journey:has(.component-catalog) .chapter-copy > p:last-of-type { display: none; }
+}
