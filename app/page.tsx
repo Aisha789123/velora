@@ -1,6 +1,5 @@
 import Image from "next/image";
-import { Navigation } from "../components/Navigation";
-import { HeroArtwork } from "../components/HeroArtwork";
+import { GalleryOpening } from "../components/GalleryOpening";
 import { Anatomy } from "../components/Anatomy";
 import { WatchConfigurator } from "../components/WatchConfigurator";
 import profile from "../public/meridian-profile.webp";
@@ -19,20 +18,7 @@ export default function Home() {
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
-      <div className="hero" id="top">
-        <HeroArtwork />
-        <Navigation />
-        <div className="hero-copy shell">
-          <p className="eyebrow"><span /> The V01 Meridian</p>
-          <h1>Beyond<br /><em>Time.</em></h1>
-          <p className="hero-description">A study in the quiet precision of mechanical time.</p>
-          <a className="action" href="#meridian">Explore the Meridian</a>
-        </div>
-        <div className="hero-foot">
-          <a href="#meridian" className="scroll-cue">Scroll to discover</a>
-          <span>40 mm / Grade 5 titanium</span>
-        </div>
-      </div>
+      <GalleryOpening />
       <main id="main-content">
         <section className="intro light" id="meridian" aria-labelledby="meridian-title">
           <div className="shell intro-inner">
